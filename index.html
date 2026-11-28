@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CashNova - Rewards</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #172033;
+    }
+
+    header {
+      background: #102b22;
+      color: white;
+      padding: 20px;
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #35d49a;
+    }
+
+    .profile {
+      background: #244638;
+      padding: 10px 14px;
+      border-radius: 25px;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 18px;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: #718096;
+    }
+
+    .balance-card {
+      background: linear-gradient(135deg, #123c2d, #087f5b);
+      color: white;
+      padding: 28px;
+      border-radius: 20px;
+      margin-bottom: 25px;
+    }
+
+    .balance-card p {
+      color: #c8e8dc;
+      margin-bottom: 12px;
+    }
+
+    .balance {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .balance-card button {
+      background: #35d49a;
+      color: #102b22;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .section-title {
+      margin: 25px 0 15px;
+      font-size: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px #00000008;
+    }
+
+    .stat-card p {
+      color: #718096;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card h3 {
+      font-size: 23px;
+    }
+
+    .tasks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .task-card {
+      background: white;
+      padding: 22px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px #00000008;
+    }
+
+    .task-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .task-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .task-card p {
+      color: #718096;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    .task-card button {
+      width: 100%;
+      padding: 12px;
+      background: #123c2d;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .task-card button:disabled {
+      background: #d5e0da;
+      color: #52645a;
+      cursor: not-allowed;
+    }
+
+    .notice {
+      margin-top: 25px;
+      padding: 15px;
+      background: #fff8e6;
+      color: #795b13;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      color: #718096;
+      padding: 30px 15px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .tasks {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome h1 {
+        font-size: 24px;
+      }
+
+      .balance {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">Cash<span>Nova</span></div>
+      <div class="profile">👤 Guest User</div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="welcome">
+      <h1>Welcome to CashNova 👋</h1>
+      <p>Complete tasks and explore rewards.</p>
+    </section>
+
+    <section class="balance-card">
+      <p>Available Balance</p>
+      <div class="balance">₦0.00</div>
+      <button onclick="showMessage('Withdrawal will be available after account and payment setup.')">
+        Withdraw
+      </button>
+    </section>
+
+    <h2 class="section-title">Your Activity</h2>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p>Total Earnings</p>
+        <h3>₦0.00</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Tasks Completed</p>
+        <h3>0</h3>
+      </div>
+
+      <div class="stat-card">
+        <p>Referrals</p>
+        <h3>0</h3>
+      </div>
+    </section>
+
+    <h2 class="section-title">Explore Rewards</h2>
+
+    <section class="tasks">
+
+      <div class="task-card">
+        <div class="task-icon">📅</div>
+        <h3>Daily Check-in</h3>
+        <p>Visit CashNova daily to check in and see available rewards.</p>
+        <button id="checkinButton" onclick="dailyCheckin()">
+          Check In
+        </button>
+      </div>
+
+      <div class="task-card">
+        <div class="task-icon">🎯</div>
+        <h3>Tasks</h3>
+        <p>Complete eligible tasks and sponsored activities.</p>
+        <button onclick="showMessage('Tasks will be added after the rewards system is connected.')">
+          View Tasks
+        </button>
+      </div>
+
+      <div class="task-card">
+        <div class="task-icon">🎡</div>
+        <h3>Reward Wheel</h3>
+        <p>Explore the reward wheel when promotional rewards are available.</p>
+        <button onclick="showMessage('The reward wheel is coming soon.')">
+          Open Wheel
+        </button>
+      </div>
+
+      <div class="task-card">
+        <div class="task-icon">👥</div>
+        <h3>Invite Friends</h3>
+        <p>Invite friends using your referral link when referrals are enabled.</p>
+        <button onclick="showMessage('Your referral system will be connected soon.')">
+          Invite Friends
+        </button>
+      </div>
+
+    </section>
+
+    <div class="notice">
+      <strong>Development preview:</strong> This is the first visual version
+      of CashNova. It does not yet create real earnings, store accounts,
+      or process withdrawals. Those features will be connected securely
+      in later development steps.
+    </div>
+
+  </main>
+
+  <footer>
+    CashNova © 2026 · Rewards made transparent
+  </footer>
+
+  <script>
+    function showMessage(message) {
+      alert(message);
+    }
+
+    function dailyCheckin() {
+      showMessage(
+        "Daily check-in interface is working! Real rewards will be enabled after the secure backend is connected."
+      );
+    }
+  </script>
+
+</body>
+</html>
