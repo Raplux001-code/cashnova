@@ -307,17 +307,46 @@
     CashNova © 2026 · Rewards made transparent
   </footer>
 
-  <script>
-    function showMessage(message) {
-      alert(message);
+  
+
+<script>
+const checkinButton = document.getElementById("checkinButton");
+
+function showMessage(message) {
+    alert(message);
+}
+
+function dailyCheckin() {
+    const today = new Date().toDateString();
+    const lastCheckin = localStorage.getItem("cashnova_checkin");
+
+    if (lastCheckin === today) {
+    showMessage("You have already checked in today. Come back tomorrow!");
+    return;
     }
 
-    function dailyCheckin() {
-      showMessage(
-        "Daily check-in interface is working! Real rewards will be enabled after the secure backend is connected."
-      );
+    localStorage.setItem("cashnova_checkin", today);
+
+    checkinButton.textContent = "Checked In ✓";
+    checkinButton.disabled = true;
+
+    showMessage("Check-in recorded successfully!");
+
+}
+
+function updateCheckinButton() {
+    const today = new Date().toDateString();
+    const lastCheckin = localStorage.getItem("cashnova_checkin");
+
+    if (lastCheckin === today) {
+    checkinButton.textContent = "Checked In ✓";
+    checkinButton.disabled = true;
     }
-  </script>
+}
+
+updateCheckinButton();
+</script>
+
 
 </body>
 </html>
